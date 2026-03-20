@@ -7,12 +7,12 @@ CREATE TABLE IF NOT EXISTS Users(
     email VARCHAR(255)
 );
 
--- CREATE TABLE Buses (
---     id PRIMARY KEY AUTO_INCREMENT,
---     busNumber VARCHAR(50),
---     totalSeats INT,
---     availableSeats INT
--- );
+CREATE TABLE IF NOT EXISTS Buses (
+    id PRIMARY KEY AUTO_INCREMENT,
+    busNumber VARCHAR(50),
+    totalSeats INT,
+    availableSeats INT
+);
 
 -- CREATE TABLE Bookings (
 --     id INT PRIMARY KEY AUTO_INCREMENT,
