@@ -1,9 +1,19 @@
-const sequelize = require('../config/db');
-const Student = require('./student');
-const Course = require('./course');
+const sequelize = require("../config/db");
 
-//many to many
-Student.belongsToMany(Course, {through: "StudentCourses"});
-Course.belongsToMany(Student, {through: "StudentCourses"});
+const User = require("./user");
+const Bus = require("./bus");
+const Booking = require("./booking");
 
-module.exports = { sequelize, Student, Course};
+// Associations
+User.hasMany(Booking, { foreignKey: "userId" });
+Booking.belongsTo(User, { foreignKey: "userId" });
+
+Bus.hasMany(Booking, { foreignKey: "busId" });
+Booking.belongsTo(Bus, { foreignKey: "busId" });
+
+module.exports = {
+  sequelize,
+  User,
+  Bus,
+  Booking,
+};
