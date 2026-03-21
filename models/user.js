@@ -1,19 +1,11 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../utils/db-connection');
+const { DataTypes } = require("sequelize");
+const sequelize = require("../config/db");
 
-// Define User table
-const User = sequelize.define('users', {
-    id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true 
-    },
-    name: {
-        type: DataTypes.STRING
-    },
-    email: {
-        type: DataTypes.STRING
-    }
+const User = sequelize.define("User", {
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
 });
 
 module.exports = User;
