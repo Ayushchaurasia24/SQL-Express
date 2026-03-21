@@ -12,7 +12,7 @@ app.use(express.json());
 app.use('/students', studentRoutes);
 
 // start server AFTER DB sync
-sequelize.sync({ force: true }).then(() => {
+sequelize.sync({ force: false }).then(() => {
     console.log("Tables created");
 
     app.listen(3000, () => {
