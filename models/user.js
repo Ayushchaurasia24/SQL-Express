@@ -1,12 +1,11 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../utils/db-connection');
 
-const Students = sequelize.define('students', {
+const User = sequelize.define('users', {
     id: {
         type: DataTypes.INTEGER,
-        primaryKey: true,
         autoIncrement: true,
-        allowNull: false
+        primaryKey: true
     },
     name: {
         type: DataTypes.STRING,
@@ -16,6 +15,6 @@ const Students = sequelize.define('students', {
         type: DataTypes.STRING,
         allowNull: false
     }
-});
 
-module.exports = Students;
+});
+module.exports = User;

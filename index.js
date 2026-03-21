@@ -1,21 +1,56 @@
 const express = require('express');
 const sequelize = require('./utils/db-connection');
-const studentRoutes = require('./routes/studentsRoutes');
 
-// import model
-require('./models/students');
+// Import models -> table creation
+require('./models/user');
+require('./models/bus');
+require('./models/booking');
+require('./models/payment');
 
+// Import routes
+const userRoutes = require('./routes/userRoutes');
+const busRoutes = require('./routes/busRoutes');
+
+//IMPORT models again for seeding
+const User = require('./models/user');
+const Bus = require('./models/bus');
+
+
+//APP SETUP 
 const app = express();
 app.use(express.json());
 
-// routes
-app.use('/students', studentRoutes);
+app.use('/users', userRoutes);
+app.use('/buses', busRoutes);
 
-// start server AFTER DB sync
-sequelize.sync({ force: false }).then(() => {
-    console.log("Tables created");
+
+//SEED FUNCTION
+const seedData = async () => {
+    await User.bulkCreate([
+        { name: "Ayush", email: "ayush@gmail.com" },
+        { name: "Rahul", email: "rahul@gmail.com" },
+        { name: "Amit", email: "amit@gmail.com" }
+    ]);
+
+    await Bus.bulkCreate([
+        { busName: "Volvo", totalSeats: 50, availableSeats: 20 },
+        { busName: "Sleeper", totalSeats: 40, availableSeats: 8 }
+    ]);
+
+    console.log("Sample data inserted");
+};
+
+
+//START SERVER
+sequelize.sync({ force: true }).then(async () => {
+
+    console.log("Database synced");
+
+    // CALL SEED FUNCTION HERE
+    await seedData();
 
     app.listen(3000, () => {
-        console.log("Server running on port 3000");
+        console.log("Server running on http://localhost:3000");
     });
+
 }).catch(err => console.log(err));
