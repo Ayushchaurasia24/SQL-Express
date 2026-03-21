@@ -1,9 +1,0 @@
-CREATE DATABASE IF NOT EXISTS student_db;
-USE student_db;
-
-CREATE TABLE IF NOT EXISTS students (
-    id PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(255),
-    email VARCHAR(255) UNIQUE,
-    age INT
-);
