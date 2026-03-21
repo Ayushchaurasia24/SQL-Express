@@ -1,19 +1,18 @@
 const { Sequelize } = require('sequelize');
 
-// create connection
-const sequelize = new Sequelize('testdb', 'root', 'Ayush@123', {
+//FIRST create sequelize instance
+const sequelize = new Sequelize('appointment_booking', 'root', 'Ayush@123', {
     host: 'localhost',
     dialect: 'mysql'
 });
 
-// check connection
+//check connection
 (async () => {
     try {
         await sequelize.authenticate();
-        console.log("Database connected successfully");
+        console.log("Connected to Appointment_booking DB");
     } catch (error) {
-        console.error("Unable to connect:", error);
+        console.error("Connection failed:", error);
     }
 })();
-
 module.exports = sequelize;
