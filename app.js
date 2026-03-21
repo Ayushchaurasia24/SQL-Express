@@ -4,10 +4,10 @@ const { sequelize } = require("./models");
 
 app.use(express.json());
 
-const routes = require("./routes/userPostRoutes");
+const routes = require("./routes/studentCourseRoutes");
 app.use("/api", routes);
 
-sequelize.sync().then(() => {
-  console.log("DB Connected");
+sequelize.sync({ alter: true }).then(() => {
+  console.log("DB connected");
   app.listen(3000, () => console.log("Server running"));
 });
