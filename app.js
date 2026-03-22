@@ -1,21 +1,21 @@
 const express = require("express");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+
+const sequelize = require("./config/db");
+const expenseRoutes = require("./routes/expenseRoutes");
+
 const app = express();
 
-const { sequelize } = require("./models");
+app.use(cors());
+app.use(bodyParser.json());
 
-const userRoutes = require("./routes/userRoutes");
-const busRoutes = require("./routes/busRoutes");
-const bookingRoutes = require("./routes/bookingRoutes");
-
-app.use(express.json());
-
-app.use("/users", userRoutes);
-app.use("/buses", busRoutes);
-app.use("/bookings", bookingRoutes);
+app.use("/expenses", expenseRoutes);
 
 sequelize.sync()
   .then(() => {
-    console.log("Database connected");
-    app.listen(3000, () => console.log("Server running on port 3000"));
+    app.listen(3000, () => {
+      console.log("Server running on port 3000");
+    });
   })
   .catch(err => console.log(err));
